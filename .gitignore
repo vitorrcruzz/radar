@@ -17,6 +17,9 @@ database/
 exports/*
 !exports/.gitkeep
 
+#tests
+tests/
+
 # Editors, logs, caches
 .vscode/
 *.log
