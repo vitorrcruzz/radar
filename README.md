@@ -10,7 +10,8 @@
   <img src="https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white" alt="SQLite 3" />
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose" />
   <img src="https://img.shields.io/badge/Coleta-Agente%20%2B%20SNMP-0891B2" alt="Coleta por agente e SNMP" />
-  <img src="https://img.shields.io/badge/Status-Piloto%20em%20valida%C3%A7%C3%A3o-F59E0B" alt="Piloto em validação" />
+  <img src="https://img.shields.io/badge/TCC-Apresentado-16A34A" alt="TCC apresentado" />
+  <img src="https://img.shields.io/badge/Desenvolvimento-Pausa%20tempor%C3%A1ria-F59E0B" alt="Desenvolvimento em pausa temporária" />
 </p>
 
 <p align="center">
@@ -36,7 +37,9 @@ O **R.A.D.A.R.** é uma aplicação web para inventariar ativos de TI. Reúne in
 
 Desenvolvido como **Trabalho de Conclusão de Curso**, o projeto evoluiu do [protótipo original com dispositivos simulados](https://github.com/vitorrcruzz/Inventario-de-TI-TCC-FATEC-Osasco-2026) para um piloto em equipamentos reais da **CH3 Construtora**. O Compose atual executa somente a aplicação, sem os simuladores do protótipo.
 
-> **Situação em 03/11/2026:** piloto em validação, com computadores Windows e roteador consultado por SNMP. A cobertura depende dos agentes instalados, dos protocolos disponíveis e das redes configuradas. O sistema não representa um inventário integral automático de qualquer rede.
+> **Etapa acadêmica concluída:** o TCC foi apresentado. O desenvolvimento está em pausa temporária, com retomada prevista neste mesmo repositório, preservando o histórico do projeto. Não há data definida para a retomada.
+
+A versão atual foi utilizada no piloto da **CH3 Construtora**, com computadores Windows, roteador e access points UniFi. A conclusão do TCC não encerra a evolução do R.A.D.A.R.; as melhorias e limitações técnicas continuam registradas abaixo para orientar a continuidade. A cobertura depende dos agentes instalados, dos protocolos disponíveis e das redes configuradas. O sistema não representa um inventário integral automático de qualquer rede.
 
 <a id="funcionalidades"></a>
 ## 🧩 Funcionalidades
@@ -57,7 +60,7 @@ Desenvolvido como **Trabalho de Conclusão de Curso**, o projeto evoluiu do [pro
 | **Retenção** | Limite configurável de resumos de varreduras concluídas; padrão de 500 registros. |
 | **Exportação** | Rotas de CSV e Excel disponíveis, com pendências de adequação aos campos recentes e às correções manuais. |
 
-A interface possui temas claro e escuro e ajustes de responsividade. A experiência em dispositivos móveis ainda precisa de validação em aparelhos reais.
+A interface possui temas claro e escuro, menu hambúrguer no celular, login adaptado e apresentação compacta dos dispositivos. Os ajustes foram conferidos em uso móvel durante o piloto; a cobertura de outros aparelhos e navegadores ainda pode ser ampliada.
 
 <a id="arquitetura"></a>
 ## 🏗️ Tecnologias e arquitetura
@@ -169,6 +172,8 @@ docker compose exec inventario-app python -m backend.create_user \
 A senha será solicitada pelo terminal sem aparecer nos argumentos. Após o primeiro login, utilize o menu **Usuários** para cadastrar outras contas.
 
 Com HTTPS configurado, acesse `https://IP_DO_SERVIDOR:5000`. No piloto, o servidor utiliza o endereço reservado `192.168.1.35`; adapte os exemplos à sua rede.
+
+O serviço utiliza `restart: unless-stopped`: o contêiner reinicia após encerramentos inesperados e quando o Docker volta a iniciar, exceto se tiver sido parado manualmente. Para voltar após reiniciar o servidor, o serviço Docker também precisa estar habilitado na inicialização do sistema. Essa política não detecta nem recupera, por si só, uma aplicação travada cujo processo continua em execução.
 
 ### Atualizar a aplicação
 
